@@ -13,4 +13,6 @@ Place this layout at the target repository root. If the repository already has a
 
 For substantive work, explore, plan, implement, and review. Refresh context after meaningful merges so future plans can use verified lessons. Import or verify the service's build commands during context initialization.
 
-`$team-dev-start` uses the shared `.github/scripts/dev-start.ps1` and companion module. The source export includes only their documentation at `.github/scripts/README.md`. Use this skill in a checkout that supplies the helpers. Tracker and PR skills can use the repository's available read tools. A pasted ticket or local diff is sufficient for a local workflow.
+`$team-dev-start` uses the bundled Bash helper on Linux and macOS or the PowerShell helper on Windows. Both preview Git and PR changes before execution and read the work item from Azure Boards. They support GitHub.com and Azure DevOps origins. The issue tracker organization defaults to `example-org`. Set it with `--boards-organization` on Bash or `-BoardsOrganization` on PowerShell. See the [skill instructions](../.agents/skills/team-dev-start/SKILL.md) for commands.
+
+Tracker and PR skills can use the repository's available read tools. A pasted ticket or local diff is sufficient for planning or review.

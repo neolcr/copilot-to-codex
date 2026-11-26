@@ -5,8 +5,23 @@ description: Start a development branch for a work item using the repository dev
 
 # Start ticket development
 
-Accept a numeric ticket ID, an `AB#` reference, or a work-item reference supported by the installed helper. Determine the work type, base branch, and whether the user wants a draft PR.
+Accept a numeric ticket ID, optionally prefixed by `AB#` or `#`. Determine the work type, base branch, and whether the user wants a draft PR.
 
-Use the shared `.github/scripts/dev-start.ps1` helper from the Git root. Read `.github/scripts/README.md` when available. Check for the script, its companion module, and an available PowerShell runtime before invoking it. If a prerequisite is missing, report it and provide the intended branch and command for handoff.
+Run the bundled helper for the host OS from the target Git checkout. The paths below are relative to the skill directory.
 
-Run the helper with `-TicketId`, `-Type`, `-BaseBranch`, the chosen PR flag, `-Yes`, and `-DryRun`. Show the proposed branch, commits, pushes, and PR effects. Run without `-DryRun` only once those effects are authorized, including any remote changes. Report the resulting branch and any created PR.
+- Linux and macOS use [scripts/dev-start.sh](scripts/dev-start.sh) with Bash.
+- Windows uses [scripts/dev-start.ps1](scripts/dev-start.ps1) with Windows PowerShell 5.1 or PowerShell 7.
+
+For example, preview a local-only branch using the corresponding command below. Replace the path with the installed skill path.
+
+```bash
+bash .agents/skills/team-dev-start/scripts/dev-start.sh --ticket-id 'AB#15125273' --type feature --base-branch develop --no-pull-request --yes --dry-run
+```
+
+```powershell
+powershell -NoProfile -File .agents/skills/team-dev-start/scripts/dev-start.ps1 -TicketId 'AB#15125273' -Type feature -BaseBranch develop -NoPullRequest -Yes -DryRun
+```
+
+Use `--create-pull-request` or `-CreatePullRequest` to include a push and draft PR in the preview. Both helpers need Git, Azure CLI with the Azure DevOps extension, and access to the ticket and origin. GitHub draft PRs also need an authenticated GitHub CLI.
+
+Show the proposed branch, initial commit, and any push or draft PR. Run without the dry-run flag only once the user has authorized those effects. Report the resulting branch and any created PR.
